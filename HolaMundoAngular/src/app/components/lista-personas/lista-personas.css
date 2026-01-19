@@ -1,0 +1,45 @@
+.heroes {
+  margin: 2em auto;
+  list-style-type: none;
+  padding: 0;
+  max-width: 500px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.heroes li {
+  display: flex;
+  margin-bottom: 0.75em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.heroes li:hover {
+  transform: translateX(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.heroes .badge {
+  display: inline-block;
+  font-size: 1em;
+  font-weight: 600;
+  color: white;
+  padding: 1em 1.5em;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease;
+}
+
+.heroes li:hover .badge {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.heroes .name {
+  align-self: center;
+  padding: 0 1em;
+  font-weight: 500;
+  color: #2c3a41;
+}
