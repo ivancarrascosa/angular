@@ -1,7 +1,71 @@
 <div class="container">
-    <hr>
+    <h1 class="title">Listado de Personas</h1>
 
-    <div *ngFor="let persona of personasList">
-        <p>{{ persona.nombre }} {{ persona.apellido }}</p>
-    </div>
+    <!-- Loading -->
+    @if (isLoading) {
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <p>Cargando personas...</p>
+        </div>
+    }
+
+    <!-- Error -->
+    @if (error && !isLoading) {
+        <div class="error-container">
+            <p class="error-message">{{ error }}</p>
+            <button class="btn-retry" (click)="recargarPersonas()">Reintentar</button>
+        </div>
+    }
+
+    <!-- Tabla de personas -->
+    @if (!isLoading && !error && personasList.length > 0) {
+        <div class="table-container">
+            <table class="personas-table">
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Departamento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (persona of personasList; track persona.id) {
+                        <tr [class.selected]="personaSeleccionada?.id === persona.id"
+                            (click)="seleccionarPersona(persona)">
+                            <td class="foto-cell">
+                                <div class="avatar">
+                                    @if (persona.imagen) {
+                                        <img [src]="persona.imagen" [alt]="persona.nombre" class="avatar-img">
+                                    } @else {
+                                        <span class="avatar-iniciales">{{ getIniciales(persona) }}</span>
+                                    }
+                                </div>
+                            </td>
+                            <td class="id-cell">{{ persona.id }}</td>
+                            <td class="nombre-cell">
+                                <strong>{{ persona.nombre }} {{ persona.apellido }}</strong>
+                            </td>
+                            <td>{{ formatearFecha(persona.fechaNac) }}</td>
+                            <td>{{ persona.telefono || '-' }}</td>
+                            <td>{{ persona.direccion || '-' }}</td>
+                            <td>
+                                <span class="badge">Dept. {{ persona.idDepartamento }}</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Empty state -->
+    @if (!isLoading && !error && personasList.length === 0) {
+        <div class="empty-state">
+            <p>No hay personas registradas</p>
+        </div>
+    }
 </div>

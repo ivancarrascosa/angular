@@ -192,7 +192,87 @@
     border-radius: 12px;
 }
 
+/* Tabla de personas */
+.table-container {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.personas-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.personas-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.personas-table th {
+    color: white;
+    padding: 16px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.personas-table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.personas-table tbody tr:hover {
+    background-color: #f8f9ff;
+}
+
+.personas-table tbody tr.selected {
+    background: linear-gradient(135deg, #e8ecff 0%, #f0e8ff 100%);
+}
+
+.personas-table td {
+    padding: 12px;
+    vertical-align: middle;
+    color: #333;
+}
+
+.foto-cell {
+    width: 70px;
+}
+
+.foto-cell .avatar {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto;
+}
+
+.id-cell {
+    font-weight: 600;
+    color: #667eea;
+    width: 60px;
+}
+
+.nombre-cell strong {
+    color: #333;
+    font-size: 1rem;
+}
+
 /* Responsive */
+@media (max-width: 1024px) {
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .personas-table {
+        min-width: 800px;
+    }
+}
+
 @media (max-width: 768px) {
     .personas-grid {
         grid-template-columns: 1fr;
@@ -200,5 +280,16 @@
 
     .title {
         font-size: 1.5rem;
+    }
+
+    .personas-table th,
+    .personas-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+    .foto-cell .avatar {
+        width: 40px;
+        height: 40px;
     }
 }
