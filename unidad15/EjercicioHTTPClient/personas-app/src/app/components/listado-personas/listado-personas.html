@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Listado de Personas</h2>
+
+  @if (cargando) {
+    <p>Cargando...</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (!cargando && !error) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Fecha Nac.</th>
+          <th>Dirección</th>
+          <th>Teléfono</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (persona of personas; track persona.id) {
+          <tr>
+            <td>{{ persona.id }}</td>
+            <td>{{ persona.nombre }}</td>
+            <td>{{ persona.apellido }}</td>
+            <td>{{ persona.fechaNac | date:'dd/MM/yyyy' }}</td>
+            <td>{{ persona.direccion }}</td>
+            <td>{{ persona.telefono }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
